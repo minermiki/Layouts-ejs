@@ -1,0 +1,22 @@
+<header>
+  <h1>System rezerwacji zasobów</h1>
+  <nav>
+    <a href="/">Rezerwacje</a> |
+    <% if (user) { %>
+      Zalogowany: <strong><%= user %></strong>
+      <form method="POST" action="/logout" style="display:inline;">
+        <button type="submit">Wyloguj</button>
+      </form>
+    <% } else { %>
+      <a href="/login">Logowanie</a> |
+      <a href="/register">Rejestracja</a>
+    <% } %>
+    |
+    <form method="POST" action="/theme" style="display:inline;">
+      <button type="submit" name="theme" value="<%= theme === 'dark' ? 'light' : 'dark' %>">
+        Motyw: <%= theme === 'dark' ? 'Ciemny' : 'Jasny' %>
+      </button>
+    </form>
+  </nav>
+  <hr>
+</header>

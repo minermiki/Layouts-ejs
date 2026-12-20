@@ -1,0 +1,28 @@
+{
+  "name": "layouts-ejs",
+  "version": "1.0.0",
+  "description": "System czasowej rezerwacji zasobów (Express, EJS Layouts, MongoDB, Sesje, Cookies)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node test/verify.js"
+  },
+  "keywords": [
+    "express",
+    "ejs",
+    "mongodb",
+    "reservations"
+  ],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "cookie-parser": "^1.4.7",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "express-ejs-layouts": "^2.5.1",
+    "express-session": "^1.19.0",
+    "mongodb": "^7.10.1"
+  }
+}

@@ -1,0 +1,59 @@
+<h2>Nowa rezerwacja</h2>
+
+<% if (error) { %>
+  <p class="error"><%= error %></p>
+<% } %>
+
+<% if (msg) { %>
+  <p class="msg"><%= msg %></p>
+<% } %>
+
+<form method="POST" action="/reserve">
+  <label>
+    Zasób:
+    <select name="resourceId" required>
+      <% resources.forEach(resource => { %>
+        <option value="<%= resource._id %>" <%= String(draft.resourceId) === String(resource._id) ? 'selected' : '' %>>
+          <%= resource.name %> (<%= resource.type %>)
+        </option>
+      <% }) %>
+    </select>
+  </label>
+  <br><br>
+  <label>
+    Od:
+    <input type="datetime-local" name="startDate" value="<%= draft.startDate || '' %>" required>
+  </label>
+  <br><br>
+  <label>
+    Do:
+    <input type="datetime-local" name="endDate" value="<%= draft.endDate || '' %>" required>
+  </label>
+  <br><br>
+  <button type="submit">Zarezerwuj</button>
+</form>
+
+<hr>
+
+<h2>Zasoby i rezerwacje</h2>
+
+<% resources.forEach(resource => { %>
+  <h3><%= resource.name %> (<%= resource.type %>)</h3>
+  <% const list = reservations.filter(r => String(r.resourceId) === String(resource._id)); %>
+  <% if (list.length === 0) { %>
+    <p>Brak rezerwacji</p>
+  <% } else { %>
+    <ul>
+      <% list.forEach((r, i) => { %>
+        <li>
+          rezerwacja <%= i + 1 %>: <%= formatDate(r.startDate) %> do <%= formatDate(r.endDate) %> (<%= r.userLogin %>)
+          <% if (user === r.userLogin) { %>
+            <form method="POST" action="/reserve/<%= r._id %>/delete" style="display:inline;">
+              <button type="submit">Usuń</button>
+            </form>
+          <% } %>
+        </li>
+      <% }) %>
+    </ul>
+  <% } %>
+<% }) %>
